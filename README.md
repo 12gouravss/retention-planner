@@ -73,7 +73,19 @@ the credit. After two rounds of better rules and a clearer prompt, on other cust
 
 So rules alone are not enough. That is why a person approves every offer.
 
-**6. Who approves?** Fixed rules check each draft, and a person decides in [VierAugen](https://github.com/12gouravss/vieraugen).
+**6. Which kinds of customers are there?** K-means on what customers buy and for how long. The method never sees who left.
+
+| Group | Share | Left, training customers | Left, unseen customers (95% interval) |
+|---|---|---|---|
+| New and not bound: about 13 months here, almost all on monthly contracts | 47% | 46% | 44% (41 to 48) |
+| Loyal with many extras: about 5 years here | 28% | 11% | 12% (9 to 16) |
+| Mostly phone only: small bills | 25% | 9% | 9% (6 to 12) |
+
+The number of groups was chosen by stability: built from two different halves of the customers, three groups come out almost the same
+(0.96 of 1), five groups do not (0.75). The groups help to describe customers, but not to choose who gets an offer: a plain table of
+contract type and internet service sorts customers better (ROC-AUC 0.79 against 0.72).
+
+**7. Who approves?** Fixed rules check each draft, and a person decides in [VierAugen](https://github.com/12gouravss/vieraugen).
 In a test run, an approved offer went out once, and a rejected one did not.
 
 ## How it works
@@ -96,7 +108,7 @@ flowchart LR
 | Folder or file | What it does |
 |---|---|
 | `retention/` | All the logic: data, models, evaluation, decision, uplift, agent, drift |
-| `train_churn.py`, `train_uplift.py`, `train_messages.py`, `train_safe_test.py` | Train, test and save the results |
+| `train_churn.py`, `train_uplift.py`, `train_messages.py`, `train_safe_test.py`, `train_segments.py` | Train, test and save the results |
 | `check_test.py` | Is my own offer test done, and which success rate follows from it? |
 | `eval_drafts.py` | Scores the drafts of a real language model |
 | `release.py` | Lists all trained models and goes back to an older one |
@@ -114,7 +126,7 @@ uvicorn api:app --port 8001            # the API, documentation at /docs, monito
 docker compose up --build              # both in Docker
 python -m pytest -q                    # the tests
 python train_churn.py                  # train again, runs are saved in MLflow
-python train_uplift.py && python train_messages.py && python train_safe_test.py
+python train_uplift.py && python train_messages.py && python train_safe_test.py && python train_segments.py
 python check_test.py --example         # reads a running test and gives a clear answer
 python release.py                      # all models, go back with: python release.py use 1
 python check_drift.py --example        # what happens if prices rise by 25%

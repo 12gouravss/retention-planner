@@ -24,14 +24,14 @@ st.set_page_config(page_title="Retention planner", page_icon="✉️", layout="w
 @st.cache_data
 def load():
     customers = pd.read_csv(ROOT / "artifacts" / "customers.csv", keep_default_na=False)
-    return customers, *(json.loads((ROOT / "artifacts" / f"{n}_metrics.json").read_text()) for n in ("churn", "uplift", "message", "safe_test"))
+    return customers, *(json.loads((ROOT / "artifacts" / f"{n}_metrics.json").read_text()) for n in ("churn", "uplift", "message", "safe_test", "segment"))
 
 
-customers, churn, uplift, messages, safe = load()
+customers, churn, uplift, messages, safe, segments = load()
 st.html(look.CSS)
 st.html(look.head("Retention planner", "Who may leave, whose decision an offer can change, and a person who approves each offer."))
-plan, message, campaign, which, done, quality = st.tabs(
-    ["Offer list", "Draft an offer", "Who can be persuaded?", "Which message?", "When to stop a test?", "Can I trust it?"])
+plan, groups, message, campaign, which, done, quality = st.tabs(
+    ["Offer list", "Customer groups", "Draft an offer", "Who can be persuaded?", "Which message?", "When to stop a test?", "Can I trust it?"])
 
 with plan:
     left, right = st.columns([1, 2.6], gap="large")
@@ -59,6 +59,29 @@ with plan:
                                "Monthly bill": st.column_config.NumberColumn(format="€%.2f"),
                                "Expected profit": st.column_config.NumberColumn(format="€%.2f")})
         st.caption(f"{len(customers):,} customers of a fictional company, from a public IBM sample. The model never saw them during training.")
+
+with groups:
+    st.subheader("Three kinds of customers")
+    st.write("I grouped customers by what they buy and for how long, without telling the method who left. The groups were found on "
+             "other customers. Here you see how many of the customers it had never seen have left.")
+
+    def describe(g):
+        if g["no_internet"] > 0.5:
+            return "Mostly phone only", f"Small bills, about €{g['bill']:.0f} a month, and almost no extras."
+        if g["monthly_contract"] > 0.5:
+            return "New and not bound", f"About {g['tenure']} months here, €{g['bill']:.0f} a month, {g['monthly_contract']:.0%} can leave any month."
+        return "Loyal with many extras", f"About {g['tenure'] // 12} years here, €{g['bill']:.0f} a month, {g['addons']:.0f} extras on average."
+
+    st.html(look.postcards([(*describe(g), g["share"], g["left_unseen"]["value"]) for g in segments["groups"]]))
+    a, b = segments["auc_groups"]["value"], segments["auc_simple_table"]["value"]
+    st.warning(f"Good for understanding customers, not for choosing who gets an offer. A plain table of contract type and internet "
+               f"service sorts customers better (ROC-AUC {b:.2f}) than these groups ({a:.2f}), and the churn model is best "
+               f"({churn['test_auc']['value']:.2f}).")
+    with st.expander("Why three groups?"):
+        st.write("For each number of groups I measured two things. Separation: how clearly the groups differ. Stability: if I build the "
+                 "groups from two different halves of the customers, does everybody land in the same group? Only sizes with a "
+                 "stability of at least 0.8 were allowed, and the one with the clearest separation won.")
+        st.dataframe(pd.DataFrame(segments["sizes"]).rename(columns=str.capitalize), hide_index=True)
 
 with message:
     st.subheader("Draft, check, approve")

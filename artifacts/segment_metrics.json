@@ -1,0 +1,104 @@
+{
+  "sizes": [
+    {
+      "groups": 2,
+      "separation": 0.347,
+      "stability": 0.956
+    },
+    {
+      "groups": 3,
+      "separation": 0.391,
+      "stability": 0.961
+    },
+    {
+      "groups": 4,
+      "separation": 0.383,
+      "stability": 0.954
+    },
+    {
+      "groups": 5,
+      "separation": 0.373,
+      "stability": 0.753
+    },
+    {
+      "groups": 6,
+      "separation": 0.378,
+      "stability": 0.782
+    },
+    {
+      "groups": 7,
+      "separation": 0.378,
+      "stability": 0.75
+    },
+    {
+      "groups": 8,
+      "separation": 0.388,
+      "stability": 0.924
+    }
+  ],
+  "groups": [
+    {
+      "share": 0.467,
+      "customers": 658,
+      "left_training": 0.46,
+      "left_unseen": {
+        "value": 0.4438,
+        "low": 0.4073,
+        "high": 0.4818
+      },
+      "tenure": 13,
+      "bill": 74.45,
+      "addons": 1.7,
+      "monthly_contract": 0.92,
+      "no_internet": 0.0,
+      "fiber": 0.6
+    },
+    {
+      "share": 0.281,
+      "customers": 396,
+      "left_training": 0.111,
+      "left_unseen": {
+        "value": 0.1237,
+        "low": 0.0909,
+        "high": 0.1591
+      },
+      "tenure": 61,
+      "bill": 91.3,
+      "addons": 4.1,
+      "monthly_contract": 0.11,
+      "no_internet": 0.0,
+      "fiber": 0.55
+    },
+    {
+      "share": 0.252,
+      "customers": 355,
+      "left_training": 0.089,
+      "left_unseen": {
+        "value": 0.093,
+        "low": 0.0648,
+        "high": 0.1239
+      },
+      "tenure": 26,
+      "bill": 20.3,
+      "addons": 0.1,
+      "monthly_contract": 0.34,
+      "no_internet": 0.88,
+      "fiber": 0.0
+    }
+  ],
+  "auc_groups": {
+    "value": 0.7192,
+    "low": 0.6928,
+    "high": 0.7448
+  },
+  "auc_simple_table": {
+    "value": 0.7916,
+    "low": 0.7669,
+    "high": 0.8129
+  },
+  "table_minus_groups": {
+    "value": 0.0725,
+    "low": 0.0514,
+    "high": 0.0926
+  }
+}
