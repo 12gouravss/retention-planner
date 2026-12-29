@@ -1,6 +1,15 @@
 [theme]
 base = "light"
-primaryColor = "#1F5F8B"
+primaryColor = "#C8401B"
+backgroundColor = "#F6F0F3"
+secondaryBackgroundColor = "#EBDFE6"
+textColor = "#3B1636"
+linkColor = "#A83412"
+borderColor = "#CDB7C6"
+baseRadius = "small"
+font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "'Young Serif':https://fonts.googleapis.com/css2?family=Young+Serif&display=swap, serif"
+headingFontWeights = 400
 
 [browser]
 gatherUsageStats = false
