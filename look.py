@@ -30,6 +30,7 @@ CSS = """<style>
 .rp-mark.ok{color:#22613F}.rp-mark.no{color:#A81E1E}
 .rp-text{font:400 1.12rem/1.65 "Young Serif",serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .rp-text mark{background:#FFD2C4;color:inherit;border-bottom:2px solid #A81E1E}
+@media(max-width:1100px){.rp-scale{font-size:.76rem}.rp-scale i{display:none}.rp-mark{left:-34px;top:62px;width:74px;height:74px;font-size:.68rem}}
 @media(max-width:640px){.rp-head{padding:1.1rem 1.1rem}.rp-scale{font-size:.62rem}.rp-scale i{display:none}.rp-letter>div{padding:1rem}}
 </style>"""
 
