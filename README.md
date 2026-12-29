@@ -140,6 +140,18 @@ On a Mac, LightGBM also needs `brew install libomp`.
 
 **With approval:** start VierAugen with `VIERAUGEN_HOME` set to the `approval` folder of this project, then use `send_offers.py`.
 
+### On Azure
+
+```bash
+az login
+bash azure/deploy.sh          # prints the address and a key
+bash azure/deploy.sh remove   # takes everything down
+```
+
+`azure/main.bicep` describes a Container App with the image that GitHub Actions builds. It sleeps when nobody uses it, every call
+except `/health` needs the key, and the script picks a region that the account may use. The template is checked on every push.
+It has not run on a real Azure account yet.
+
 ## Decisions
 
 - **No personal traits:** gender, age group, partner and children are left out. They should not decide who gets an offer.
@@ -165,7 +177,7 @@ On a Mac, LightGBM also needs `brew install libomp`.
 - The safe interval holds for large tests, not exactly for very small ones. So `check_test.py` never stops before 500 customers.
   It also needs more customers than a test whose size was planned perfectly.
 - The drafts were tested with few kinds of facts, in English only. The rules were improved with the same two models that they are scored on.
-- The API has no login. It belongs inside a company network.
+- The API has one shared key (`API_KEY`) and no logins for single people. Without the key it belongs inside a company network.
 
 ## Data
 
