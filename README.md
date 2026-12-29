@@ -2,17 +2,17 @@
 
 **[Open the live demo](https://gourav-retention-planner.streamlit.app/)**
 
-Most churn projects stop at "who will leave?". A company needs three more answers:
-**who is worth an offer, whose decision an offer can really change, and who approves it.**
+A churn model tells you who may leave. It does not tell you **who is worth an offer and who would stay because of one**.
+That is what I wanted to find out here.
 
-During my internship I predicted customer churn on confidential company data. This project takes the same problem further on
+During my internship I predicted customer churn on confidential company data. Here I went further with the same problem on
 public data. No company data, code or results are in it.
 
-Three findings:
+What I found:
 
-1. **Risk is the wrong list.** Choosing customers by uplift brought 7.3 extra visits per 100 emails, choosing by risk 4.5.
+1. **Uplift works better than risk.** I got 7.3 extra visits per 100 emails when I chose customers by uplift, and 4.5 when I chose by risk.
 2. **A personal message was not worth it.** One good email for everybody did as well as a model that picks the email for each person.
-3. **Checking a test often is dangerous.** With 42 looks, 32% of tests without any effect looked like a success or a harm. A safe interval brings that to 2%.
+3. **Looking at a test too often misleads you.** With 42 looks, 32% of the tests without any effect looked like a success or a harm. With a safe interval it is 2%.
 
 ![Offer list](media/offer-list.png)
 
