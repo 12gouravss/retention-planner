@@ -1,0 +1,14 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store
+.env
+mlflow.db
+mlruns/
+mlartifacts/
+artifacts/waiting.json
+artifacts/outbox.csv
+*.sqlite
+artifacts/drafts_*.csv
+data/hillstrom.csv.gz

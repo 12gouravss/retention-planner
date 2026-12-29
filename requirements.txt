@@ -1,0 +1,12 @@
+streamlit~=1.69
+plotly~=7.3
+fastapi~=0.170
+uvicorn~=0.58
+httpx~=0.29
+joblib~=1.6
+prometheus-client~=0.27
+pandas~=3.1
+numpy~=2.6
+lightgbm~=4.7
+optuna~=5.1
+scikit-learn==1.10.0

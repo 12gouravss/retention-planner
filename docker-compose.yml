@@ -1,0 +1,9 @@
+# docker compose up --build, then http://localhost:8501 (planner) and http://localhost:8001/docs (API)
+services:
+  api:
+    build: .
+    ports: ["8001:8001"]
+  planner:
+    build: .
+    command: streamlit run app.py --server.port 8501 --server.address 0.0.0.0
+    ports: ["8501:8501"]

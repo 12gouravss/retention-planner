@@ -1,0 +1,20 @@
+# VierAugen reads this file. It describes what a reviewer sees and what is checked first.
+id: retention_offer
+name: Retention offer
+department: Customer service
+action: "Send customer {customer_id} a credit of {credit} euros"
+
+fields:
+  customer_id: Customer number
+  credit: Credit in euros
+  message: Message to the customer
+
+text: message
+reference: {key: customer_id, label: Offer list}
+high_value: {field: credit, above: 100}
+
+checks:
+  - {type: exists, severity: high, message: "Customer {customer_id} is not on the offer list"}
+  - {type: max_over, field: credit, tolerance_pct: 0, severity: high, message: "The credit is higher than planned"}
+  - {type: unique, fields: [customer_id], severity: high, message: "This customer already has an offer"}
+  - {type: hidden_instruction, field: message, severity: high, message: "The message contains instructions to an AI"}

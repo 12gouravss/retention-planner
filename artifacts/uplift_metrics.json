@@ -1,0 +1,200 @@
+{
+  "Womens E-Mail": {
+    "customers": 42693,
+    "got_email": 21387,
+    "average_effect": {
+      "value": 0.0452,
+      "low": 0.0392,
+      "high": 0.0522
+    },
+    "largest_group_difference_in_std": 0.0086,
+    "top_30": {
+      "Least likely to come back": {
+        "value": 0.0452,
+        "low": 0.036,
+        "high": 0.0542
+      },
+      "Most likely to visit": {
+        "value": 0.039,
+        "low": 0.0263,
+        "high": 0.0514
+      },
+      "Uplift model": {
+        "value": 0.0727,
+        "low": 0.0615,
+        "high": 0.0849
+      }
+    },
+    "uplift_minus_risk": {
+      "value": 0.0275,
+      "low": 0.0149,
+      "high": 0.0414
+    },
+    "uplift_minus_likely": {
+      "value": 0.0337,
+      "low": 0.0181,
+      "high": 0.0489
+    },
+    "uplift_minus_risk_single_split": {
+      "value": 0.0173,
+      "low": -0.0029,
+      "high": 0.0366
+    },
+    "mean_of_20_splits_top_30": {
+      "Least likely to come back": 0.0499,
+      "Most likely to visit": 0.0441,
+      "Uplift model": 0.0689
+    },
+    "uplift_beats_risk_in_splits": 20,
+    "uplift_beats_likely_in_splits": 20,
+    "curve": {
+      "Least likely to come back": [
+        0.568,
+        0.969,
+        1.355,
+        1.875,
+        2.347,
+        2.72,
+        3.308,
+        3.756,
+        4.15,
+        4.523
+      ],
+      "Most likely to visit": [
+        0.394,
+        0.79,
+        1.169,
+        1.818,
+        2.175,
+        2.66,
+        3.194,
+        3.559,
+        3.974,
+        4.523
+      ],
+      "Uplift model": [
+        0.839,
+        1.299,
+        2.181,
+        3.092,
+        3.741,
+        4.126,
+        4.068,
+        4.205,
+        4.523,
+        4.523
+      ]
+    },
+    "curve_shares": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ]
+  },
+  "Mens E-Mail": {
+    "customers": 42613,
+    "got_email": 21307,
+    "average_effect": {
+      "value": 0.0766,
+      "low": 0.0702,
+      "high": 0.0827
+    },
+    "largest_group_difference_in_std": 0.0137,
+    "top_30": {
+      "Least likely to come back": {
+        "value": 0.0629,
+        "low": 0.0524,
+        "high": 0.0724
+      },
+      "Most likely to visit": {
+        "value": 0.0879,
+        "low": 0.0747,
+        "high": 0.1025
+      },
+      "Uplift model": {
+        "value": 0.0907,
+        "low": 0.0756,
+        "high": 0.104
+      }
+    },
+    "uplift_minus_risk": {
+      "value": 0.0278,
+      "low": 0.0102,
+      "high": 0.0425
+    },
+    "uplift_minus_likely": {
+      "value": 0.0028,
+      "low": -0.014,
+      "high": 0.0147
+    },
+    "uplift_minus_risk_single_split": {
+      "value": 0.0201,
+      "low": -0.0054,
+      "high": 0.0426
+    },
+    "mean_of_20_splits_top_30": {
+      "Least likely to come back": 0.0654,
+      "Most likely to visit": 0.0899,
+      "Uplift model": 0.0857
+    },
+    "uplift_beats_risk_in_splits": 19,
+    "uplift_beats_likely_in_splits": 6,
+    "curve": {
+      "Least likely to come back": [
+        0.574,
+        1.159,
+        1.886,
+        2.743,
+        3.426,
+        4.051,
+        4.975,
+        5.883,
+        6.786,
+        7.659
+      ],
+      "Most likely to visit": [
+        0.841,
+        1.738,
+        2.637,
+        3.599,
+        4.239,
+        4.92,
+        5.782,
+        6.496,
+        7.079,
+        7.659
+      ],
+      "Uplift model": [
+        1.156,
+        2.087,
+        2.721,
+        3.354,
+        4.075,
+        4.708,
+        5.364,
+        6.048,
+        6.857,
+        7.659
+      ]
+    },
+    "curve_shares": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ]
+  }
+}

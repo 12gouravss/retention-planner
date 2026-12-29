@@ -1,0 +1,98 @@
+{
+  "customers": {
+    "train": 4225,
+    "valid": 1409,
+    "test": 1409
+  },
+  "cv_auc": {
+    "simple": {
+      "mean": 0.8485,
+      "std": 0.0117
+    },
+    "strong": {
+      "mean": 0.8518,
+      "std": 0.0125
+    }
+  },
+  "strong_minus_simple_on_validation": {
+    "value": 0.0016,
+    "low": -0.005,
+    "high": 0.0081
+  },
+  "winner": "simple",
+  "strong_params": {
+    "n_estimators": 275,
+    "learning_rate": 0.023805135526478755,
+    "num_leaves": 4,
+    "min_child_samples": 51,
+    "colsample_bytree": 0.4284456570703063
+  },
+  "valid_auc": 0.8355,
+  "test_auc": {
+    "value": 0.8413,
+    "low": 0.8185,
+    "high": 0.8618
+  },
+  "test_brier": 0.1383,
+  "test_found_in_top_20": {
+    "value": 0.4973,
+    "low": 0.4605,
+    "high": 0.5422
+  },
+  "calibration": [
+    {
+      "predicted": 0.007,
+      "actual": 0.014
+    },
+    {
+      "predicted": 0.023,
+      "actual": 0.014
+    },
+    {
+      "predicted": 0.052,
+      "actual": 0.028
+    },
+    {
+      "predicted": 0.098,
+      "actual": 0.106
+    },
+    {
+      "predicted": 0.165,
+      "actual": 0.17
+    },
+    {
+      "predicted": 0.243,
+      "actual": 0.248
+    },
+    {
+      "predicted": 0.351,
+      "actual": 0.333
+    },
+    {
+      "predicted": 0.472,
+      "actual": 0.418
+    },
+    {
+      "predicted": 0.584,
+      "actual": 0.589
+    },
+    {
+      "predicted": 0.705,
+      "actual": 0.736
+    }
+  ],
+  "policies": {
+    "Everybody": {
+      "offers": 1409,
+      "profit": -17171
+    },
+    "Risk above 0.5": {
+      "offers": 324,
+      "profit": 10166
+    },
+    "Expected profit": {
+      "offers": 428,
+      "profit": 11067
+    }
+  }
+}
