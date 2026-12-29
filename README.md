@@ -1,5 +1,7 @@
 # Retention planner
 
+**[Open the live demo](https://gourav-retention-planner.streamlit.app/)**
+
 Most churn projects stop at "who will leave?". A company needs three more answers:
 **who is worth an offer, whose decision an offer can really change, and who approves it.**
 
