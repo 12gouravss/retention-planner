@@ -1,4 +1,5 @@
 """The planner: streamlit run app.py"""
+import importlib
 import json
 
 import pandas as pd
@@ -18,6 +19,7 @@ NAMES = {"Contract": "Contract type", "tenure": "Time as a customer", "MonthlyCh
          "StreamingTV": "Streaming TV", "StreamingMovies": "Streaming films", "DeviceProtection": "Device protection",
          "PhoneService": "Phone service"}
 
+importlib.reload(look)      # after an update the running server may still hold the old version of this file
 st.set_page_config(page_title="Retention planner", page_icon="✉️", layout="wide")
 
 
