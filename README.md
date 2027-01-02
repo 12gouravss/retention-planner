@@ -150,7 +150,8 @@ bash azure/deploy.sh remove   # takes everything down
 
 `azure/main.bicep` describes a Container App with the image that GitHub Actions builds. It sleeps when nobody uses it, every call
 except `/health` needs the key, and the script picks a region that the account may use. The template is checked on every push.
-It has not run on a real Azure account yet.
+I put it on Azure on 2 January 2027 with a student account, in the region Spain Central. `/health` answered with the loaded
+model, and calls without the key were refused.
 
 ## Decisions
 
