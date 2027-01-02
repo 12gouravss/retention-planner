@@ -5,7 +5,7 @@
 A churn model tells you who may leave. It does not tell you **who is worth an offer and who would stay because of one**.
 That is what I wanted to find out here.
 
-During my internship I predicted customer churn on confidential company data. Here I went further with the same problem on
+During my internship at Anurva I predicted customer churn on confidential company data. Here I went further with the same problem on
 public data. No company data, code or results are in it.
 
 What I found:
