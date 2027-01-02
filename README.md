@@ -184,8 +184,8 @@ ContainerAppConsoleLogs_CL
 | order by TimeGenerated desc
 ```
 
-The API has run on Azure since 2 January 2027, with a student account in the region Spain Central. The daily job is new and was tested
-with a storage emulator so far: 7,043 customers in about 3 seconds.
+Both have run on Azure since 2 January 2027, with a student account in the region Spain Central. In the first run the job scored 1,000
+customers in 0.4 seconds and rejected the broken file because of a missing column. The customers are the public sample from above.
 
 ## Decisions
 
