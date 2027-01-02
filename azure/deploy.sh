@@ -41,13 +41,21 @@ PERSON=$(az ad signed-in-user show --query id -o tsv 2>/dev/null || true)
 PLACE=$(az group show --name "$GROUP" --query id -o tsv)/providers/Microsoft.App/managedEnvironments/retention-environment
 PLACE="https://management.azure.com$PLACE?api-version=2025-10-02-preview"
 place() { az rest --method get --url "$PLACE" --query "properties.$1" -o tsv 2>/dev/null || true; }
+# Azure may say "Succeeded" for a moment before it really starts, so it has to say so three times in a row.
+settled() {
+  local calm=0 state
+  for _ in $(seq 90); do
+    state=$(place provisioningState)
+    case "$state" in Succeeded | Failed | Canceled | "") calm=$((calm + 1)) ;; *) calm=0 ;; esac
+    [ "$calm" -ge 3 ] && return
+    sleep "${PAUSE:-10}"
+  done
+}
+settled
 if [ "$(place environmentMode)" = Express ]; then
   echo "Changing the environment, so that it can run jobs ..."
   az rest --method patch --url "$PLACE" --body '{"properties":{"environmentMode":"WorkloadProfiles"}}' -o none || true
-  for _ in $(seq 60); do
-    case "$(place provisioningState)" in Succeeded | Failed | Canceled) break ;; esac
-    sleep 10
-  done
+  settled
   if [ "$(place environmentMode)" = Express ]; then
     read -rp "Azure refuses the change. Delete the API and its environment and make them new? The address changes, the key stays. Type yes: " answer
     [ "$answer" = yes ] || { echo "Nothing was deleted."; exit 1; }
@@ -56,8 +64,14 @@ if [ "$(place environmentMode)" = Express ]; then
   fi
 fi
 echo "Uploading, this takes a few minutes ..."
-az deployment group create --resource-group "$GROUP" --name main --template-file main.bicep \
-  --parameters image="$IMAGE" apiKey="$KEY" personId="$PERSON" -o none
+problem=$(mktemp)
+for try in $(seq 15); do
+  if az deployment group create --resource-group "$GROUP" --name main --template-file main.bicep \
+    --parameters image="$IMAGE" apiKey="$KEY" personId="$PERSON" -o none 2>"$problem"; then break; fi
+  if ! grep -q "InProgress" "$problem" || [ "$try" = 15 ]; then cat "$problem"; exit 1; fi
+  echo "Azure is still busy with the environment. Trying again in a minute ..."
+  sleep "${PAUSE:-60}"
+done
 output() { az deployment group show --resource-group "$GROUP" --name main --query "properties.outputs.$1.value" -o tsv; }
 URL=$(output url)
 

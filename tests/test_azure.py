@@ -17,6 +17,7 @@ case "$*" in
   "rest --method get"*) echo Succeeded ;;
   "rest --method patch"*) printf WorkloadProfiles > "$LOG.mode" ;;
   "account show"*) echo "Azure for Students" ;;
+  "deployment group create"*) [ -e "$LOG.busy" ] || { touch "$LOG.busy"; echo ManagedEnvironmentOperationInProgress >&2; exit 1; } ;;
   "deployment group show"*url*) echo "https://api.example" ;;
   "containerapp secret show"*) printf "$OLD_KEY" ;;
 esac
@@ -30,11 +31,12 @@ def test_the_script_uses_a_region_the_account_allows(tmp_path, allowed, region, 
     for name, text in (("az", AZ), ("curl", '#!/bin/sh\necho \'{"ok":true}\'\n')):
         (tmp_path / name).write_text(text)
         (tmp_path / name).chmod(0o755)
-    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "LOG": str(tmp_path / "log"), "ALLOWED": allowed, "OLD_KEY": old_key}
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "LOG": str(tmp_path / "log"), "ALLOWED": allowed, "OLD_KEY": old_key, "PAUSE": "0"}
     (tmp_path / "log.mode").write_text("Express")
     out = subprocess.run(["bash", str(ROOT / "azure/deploy.sh")], env=env, capture_output=True, text=True, check=True).stdout
     log = (tmp_path / "log").read_text()
     assert log.index("rest --method patch") < log.index("deployment group create") and "delete" not in log
+    assert log.count("deployment group create") == 2       # Azure was busy the first time
     key = re.search(r"apiKey=(\S+)", log)[1]
     assert f"--location {region}" in log and "https://api.example/docs" in out
     assert (key == old_key if old_key else len(key) == 48) and key not in out      # an update keeps the key, and nobody sees it
