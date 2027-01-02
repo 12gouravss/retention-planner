@@ -77,10 +77,14 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
 
 // ---------- API and job ----------
 
-resource place 'Microsoft.App/managedEnvironments@2024-03-01' = {
+// Without a mode Azure may choose "express", and express runs no jobs. So far only preview versions know this setting.
+resource place 'Microsoft.App/managedEnvironments@2025-10-02-preview' = {
   name: 'retention-environment'
   location: location
   properties: {
+    #disable-next-line BCP037
+    environmentMode: 'WorkloadProfiles'
+    workloadProfiles: [ { name: 'Consumption', workloadProfileType: 'Consumption' } ]
     appLogsConfiguration: {
       destination: 'log-analytics'
       logAnalyticsConfiguration: { customerId: logs.properties.customerId, sharedKey: logs.listKeys().primarySharedKey }

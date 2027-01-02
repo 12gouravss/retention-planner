@@ -36,6 +36,25 @@ az group create --name "$GROUP" --location "$REGION" -o none
 KEY=${API_KEY:-$(az containerapp secret show -n retention-api -g "$GROUP" --secret-name api-key --query value -o tsv 2>/dev/null || true)}
 KEY=${KEY:-$(openssl rand -hex 24)}
 PERSON=$(az ad signed-in-user show --query id -o tsv 2>/dev/null || true)
+
+# An environment that Azure made as "express" can't run jobs. Change it first, or make a new one if Azure refuses.
+PLACE=$(az group show --name "$GROUP" --query id -o tsv)/providers/Microsoft.App/managedEnvironments/retention-environment
+PLACE="https://management.azure.com$PLACE?api-version=2025-10-02-preview"
+place() { az rest --method get --url "$PLACE" --query "properties.$1" -o tsv 2>/dev/null || true; }
+if [ "$(place environmentMode)" = Express ]; then
+  echo "Changing the environment, so that it can run jobs ..."
+  az rest --method patch --url "$PLACE" --body '{"properties":{"environmentMode":"WorkloadProfiles"}}' -o none || true
+  for _ in $(seq 60); do
+    case "$(place provisioningState)" in Succeeded | Failed | Canceled) break ;; esac
+    sleep 10
+  done
+  if [ "$(place environmentMode)" = Express ]; then
+    read -rp "Azure refuses the change. Delete the API and its environment and make them new? The address changes, the key stays. Type yes: " answer
+    [ "$answer" = yes ] || { echo "Nothing was deleted."; exit 1; }
+    az containerapp delete -n retention-api -g "$GROUP" --yes -o none
+    az containerapp env delete -n retention-environment -g "$GROUP" --yes -o none
+  fi
+fi
 echo "Uploading, this takes a few minutes ..."
 az deployment group create --resource-group "$GROUP" --name main --template-file main.bicep \
   --parameters image="$IMAGE" apiKey="$KEY" personId="$PERSON" -o none
