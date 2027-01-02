@@ -4,8 +4,8 @@ FROM python:3.12-slim
 COPY --from=full /usr/lib/*/libgomp.so.1 /usr/local/lib/
 RUN ldconfig
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt requirements-azure.txt ./
+RUN pip install --no-cache-dir -r requirements-azure.txt
 COPY . .
 RUN useradd --create-home planner
 USER planner

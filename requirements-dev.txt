@@ -1,4 +1,4 @@
--r requirements.txt
+-r requirements-azure.txt
 mlflow~=3.19
 duckdb~=2.0
 pytest~=9.2

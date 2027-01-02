@@ -113,6 +113,7 @@ flowchart LR
 | `eval_drafts.py` | Scores the drafts of a real language model |
 | `release.py` | Lists all trained models and goes back to an older one |
 | `app.py`, `api.py` | Planner for people, REST API for other software |
+| `score_files.py`, `azure/` | The daily job for customer files, and everything that Azure needs |
 | `send_offers.py`, `approval/` | Connection to VierAugen |
 | `check_drift.py` | Warns when new customers differ from the training data |
 | `sql/` | Churn rate per group, ranked with a window function |
@@ -142,16 +143,49 @@ On a Mac, LightGBM also needs `brew install libomp`.
 
 ### On Azure
 
+In a company nobody copies customers into a web page by hand. Another system puts a file into the cloud storage every night, and
+the offers should be ready in the morning. So next to the REST API there is a daily job:
+
+```mermaid
+flowchart LR
+    F[New customer file] --> I[(Blob Storage<br/>incoming)]
+    I --> J[Daily job<br/>Container Apps]
+    J -- fine --> R[(results<br/>offers.csv, summary.json)]
+    J -- mistake in the file --> X[rejected, with row and column]
+    J --> L[Logs<br/>no customer numbers]
+    G[GitHub: tests pass] -- new image --> J
+    G -- new image --> A[REST API with a key]
+```
+
 ```bash
 az login
-bash azure/deploy.sh          # prints the address and a key
+bash azure/deploy.sh          # everything in azure/main.bicep, prints the address
+bash azure/try_job.sh         # uploads a good and a broken example file, starts the job, shows the results
 bash azure/deploy.sh remove   # takes everything down
 ```
 
-`azure/main.bicep` describes a Container App with the image that GitHub Actions builds. It sleeps when nobody uses it, every call
-except `/health` needs the key, and the script picks a region that the account may use. The template is checked on every push.
-I put it on Azure on 2 January 2027 with a student account, in the region Spain Central. `/health` answered with the loaded
-model, and calls without the key were refused.
+- **No stored passwords:** the job signs in with its own identity. It can read new files and write results, nothing else. The
+  storage has no account key, and GitHub deploys with a token that is only valid for a short time.
+- **Nobody gets two offers:** the job remembers which version of a file it has scored and skips it the next day.
+- **A file with a mistake is rejected as a whole.** The summary names the row and the column, never the value, and Azure shows the run
+  as failed. Other files are still scored.
+- **The data does not stay:** files and results are deleted after 30 days, logs as well.
+- **Small costs:** the API sleeps when nobody uses it, the job runs for less than a minute, and the logs have a daily limit.
+- **New versions:** after every push GitHub runs the tests, builds the image and updates the API and the job. The old API keeps running
+  until the new one answers.
+
+What the last runs did, in the Azure portal under `retention-logs`:
+
+```kusto
+ContainerAppConsoleLogs_CL
+| extend run = parse_json(Log_s)
+| where isnotempty(run.status)
+| project TimeGenerated, run.status, run.file, run.customers, run.offers, run.drift_alarm, run.seconds
+| order by TimeGenerated desc
+```
+
+The API has run on Azure since 2 January 2027, with a student account in the region Spain Central. The daily job is new and was tested
+with a storage emulator so far: 7,043 customers in about 3 seconds.
 
 ## Decisions
 
